@@ -10,6 +10,9 @@ A local virtualization lab running on an Ubuntu host using **KVM/QEMU** and **li
 * **Hypervisor:** KVM / QEMU (`libvirt`)
 * **Management Tools:** `virsh`, `virt-install`, `virt-manager`
 * **Host RAM:** 16 GB total (8 GB budgeted for concurrent VMs)
+* **CPU**: i5-1235U, 10 cores
+* **Disks**: 1TB NVMe
+* **VM Disks**: `/var/lib/libvirt/images`
 * **Virtual Network:** `default` NAT (`192.168.122.0/24`)
 
 ### Virtual Machine Inventory
@@ -26,14 +29,14 @@ A local virtualization lab running on an Ubuntu host using **KVM/QEMU** and **li
 ### Host Prerequisites
 Configured user permissions and enabled the default libvirt NAT network:
 ```bash
-sudo usermod -aG libvirt,kvm \$USER
+sudo usermod -aG libvirt,kvm $USER
 sudo virsh net-start default
 sudo virsh net-autostart default
 ```
 
 ### VM Setup & Baseline Configuration
 1. Provisioned `srv1` (Server ISO) and `srv2` (Rocky Miniaml ISO) with **2 vCPUs**, **2 GB RAM**, and **20 GB** thin-provisioned `qcow2` disks.
-2. Configured static/predictable hostnames, enabled networking on boot, created non-root `sudo` admin accounts, and enabled **OpenSSH Server** for remote CLI management.
+2. Set hostnames(srv1, srv2), enabled networking on boot (networking uses DHCP on the default NAT network), created non-root `sudo` admin accounts, and enabled **OpenSSH Server** for remote CLI management.
 3. Updated all system packages (`dnf update` / `apt upgrade`) and captured clean fresh install snapshots (`fresh-install`) while powered off to allow rapid rollback during lab exercises.
 
 ---
@@ -81,3 +84,9 @@ virsh snapshot-create-as srv1 <snapshot-name>
 # Revert to clean baseline
 virsh snapshot-revert srv1 fresh-install
 ```
+
+### Problems Encountered
+
+* Grew the ubuntu partition and deleted windows for the host laptop (from approximately 220GB to 930GB) using GParted (backups first, verify via md5, and rclone check)
+* `virsh` could not see the VM's until LIBVIRT_DEFAULT_URI=qemu:///system was set
+* Install choices: plain ext4 and LVM off for srv1, default Rocky LVM with XFS for srv2, kdump off to save ram, virtio NIC, and BIOS firmware so internal snapshots work
