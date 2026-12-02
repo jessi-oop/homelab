@@ -54,7 +54,7 @@
 ## Level 6
 * Goal: Password is inside a file somewhere in the server owned by user bandit7, group bandit6, and 33 bytes in size
 * Approach:
-    * cd into root and used the find command to comb through files using -user, -group, and -size flags
+    * Find /... and used the find command to comb through files using -user, -group, and -size flags
 * Commands used:
     * ssh, ls, cat, find, grep
 * Flags used:
@@ -88,7 +88,7 @@
 * Password found: [redacted]
 
 ## Level 10
-* Goal: Password is inside data.txt encrypted using base64
+* Goal: Password is inside data.txt encoded using base64
 * Approach: 
     * Decoded the file using base64 -d and piped to cat to display the result
 * Commands used:
@@ -133,7 +133,7 @@
 ## Level 14
 * Goal: To get the password for level 15, send the password of the current level to localhost port 30000
 * Approach:
-    * Cat the password and pipe and used ‘nc’ for transferring the password to the localhost
+    * Cat the password and pipe and used nc for transferring the password to the localhost
 * Commands used:
     * ls, cat, nc and |
     * cat /etc/bandit_pass/bandit14 | nc localhost 30000
@@ -171,7 +171,7 @@
 ## Level 18:
 * Goal: The password is inside the readme file in the home directory, but when you login via ssh you immediately get logged out cause someone modified the .bashrc file.
 * Approach:
-    * Used a temporary shell using the -t flag and “bash –norc” to bypass the automatic execution of the .bashrc file when logging in via normal ssh.
+    * Used a temporary shell using the -t flag and “bash --norc” to bypass the automatic execution of the .bashrc file when logging in via normal ssh.
 * Commands used:
     * ssh, ls, cat, bash
 * Flags used:
@@ -181,7 +181,7 @@
 ## Level 19:
 * Goal: The password is still inside /etc/bandit_pass/bandit19 but you can only open it if you have the privilege of bandit 20 since bandit20 owns it.
 * Approach:
-    * Ran the setuid binary file in the home directory to escalate my current user privilege and then used cat to print the password.
+    * Ran the setuid binary file in the home directory to temporarily escalate my current user privilege and get bandit20 permissions and then used cat to print the password.
 * Commands used:
     * whoami, cat
 * Password: [redacted]
