@@ -197,7 +197,8 @@
 * Password: [redacted]
 
 
-
-
+# Extra commands:
+* shellcheck
+    * used to check for common mistakes in scripts
 
 

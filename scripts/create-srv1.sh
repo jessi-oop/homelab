@@ -1,4 +1,4 @@
-#!usr/bin/env bash
+#!/usr/bin/env bash
 
 set -euo pipefail 
 
@@ -9,5 +9,5 @@ virt-install \
 	--disk size=20,format=qcow2 \
 	--cdrom /var/lib/libvirt/images/ubuntu-24.04.5-live-server-amd64.iso \
 	--osinfo ubuntu24.04 \
-	-network network=default,model=virtio \
+	--network network=default,model=virtio \
 	--graphics spice

@@ -35,7 +35,7 @@ sudo virsh net-autostart default
 ```
 
 ### VM Setup & Baseline Configuration
-1. Provisioned `srv1` (Server ISO) and `srv2` (Rocky Miniaml ISO) with **2 vCPUs**, **2 GB RAM**, and **20 GB** thin-provisioned `qcow2` disks.
+1. Provisioned `srv1` (Server ISO) and `srv2` (Rocky Minimal ISO) with **2 vCPUs**, **2 GB RAM**, and **20 GB** thin-provisioned `qcow2` disks.
 2. Set hostnames(srv1, srv2), enabled networking on boot (networking uses DHCP on the default NAT network), created non-root `sudo` admin accounts, and enabled **OpenSSH Server** for remote CLI management.
 3. Updated all system packages (`dnf update` / `apt upgrade`) and captured clean fresh install snapshots (`fresh-install`) while powered off to allow rapid rollback during lab exercises.
 
@@ -70,6 +70,7 @@ virsh domifaddr srv2
 ssh <username>@192.168.122.x
 
 # Connect via serial console (exit with Ctrl + ])
+# Command sudo systemctl enable --now serial-getty@ttyS0.service already ran in the servers
 virsh console srv1
 ```
 
@@ -81,11 +82,14 @@ virsh snapshot-list srv1
 # Create a new checkpoint
 virsh snapshot-create-as srv1 <snapshot-name>
 
+# Run before reverting 
+virsh destroy srv1
+ 
 # Revert to clean baseline
 virsh snapshot-revert srv1 fresh-install
 ```
 
-### Problems Encountered
+## 4. Problems Encountered
 
 * Grew the ubuntu partition and deleted windows for the host laptop (from approximately 220GB to 930GB) using GParted (backups first, verify via md5, and rclone check)
 * `virsh` could not see the VM's until LIBVIRT_DEFAULT_URI=qemu:///system was set
