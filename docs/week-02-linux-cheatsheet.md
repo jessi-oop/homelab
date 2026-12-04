@@ -2,6 +2,17 @@
 
 ---
 
+## Redirection Commands
+| Command | Description |
+| --- | --- |
+|**>**| Replace the whole content of the file |
+|**>>**| Appends new content to the end of the file |
+|**2>**| Redirects standard error to a file |
+|**2>/dev/null**| Redirects errors to the black hole or the null folder which immediately discards everything written in it to reduce noise in the terminal when performing an action|
+|**2>&1**| Redirects standard output and error to the same file |
+|**less**| Presents the contents of a file in an interactive viewer so you can read and interact with it more cleanly specially for bif text files|
+|**man**| Opens the manual page for terminal commands |
+
 ## Level 0
 * Goal: SSH into the host
 * Commands Used:
@@ -54,7 +65,7 @@
 ## Level 6
 * Goal: Password is inside a file somewhere in the server owned by user bandit7, group bandit6, and 33 bytes in size
 * Approach:
-    * Find /... and used the find command to comb through files using -user, -group, and -size flags
+    * Searched through files using -find / -user bandit7 -group bandit6 -size 33c 2>/dev/null. 2>/dev/null redirects all errors and  unnecesary noise in performing the search. 
 * Commands used:
     * ssh, ls, cat, find, grep
 * Flags used:
@@ -175,7 +186,7 @@
 * Commands used:
     * ssh, ls, cat, bash
 * Flags used:
-    * -t, –norc
+    * -t, --norc
 * Password: [redacted]
 
 ## Level 19:
