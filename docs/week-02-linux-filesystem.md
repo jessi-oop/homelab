@@ -12,6 +12,7 @@
     * Booting
     * System Recovery
 
+* **/systemd** - the service manager of the OS; controls things such as services start and stop and managing boot order   
 * **/etc** - contains the configuration files for EVERYTHING
 * **/usr** - contains all the installed programs, libraries, and docs from the package manager that are in your linux system
 * **/lib** - contains the shared libraries that multiple applications need or use

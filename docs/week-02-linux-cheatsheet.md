@@ -10,8 +10,16 @@
 |**2>**| Redirects standard error to a file |
 |**2>/dev/null**| Redirects errors to the black hole or the null folder which immediately discards everything written in it to reduce noise in the terminal when performing an action|
 |**2>&1**| Redirects standard output and error to the same file |
+
+## System navigation and supervision commands
+| Command | Description |
+| --- | --- |
 |**less**| Presents the contents of a file in an interactive viewer so you can read and interact with it more cleanly specially for bif text files|
 |**man**| Opens the manual page for terminal commands |
+|**systemctl**| The command you use to interact with systemd|
+|**journalctl**| The tool or command to use when and for reading logs|
+|**blame**| See what unit takes longest to start|
+|**critical-chain**| See the chain of units that boot actually waited on|
 
 ## Level 0
 * Goal: SSH into the host

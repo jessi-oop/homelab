@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-set -euo pipefall
+set -euo pipefail
 
  #host's osinfo dont have rocky10 entry yet: rocky9 defaults are close enough
 virt-install \

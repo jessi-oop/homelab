@@ -70,7 +70,7 @@ virsh domifaddr srv2
 ssh <username>@192.168.122.x
 
 # Connect via serial console (exit with Ctrl + ])
-# Command sudo systemctl enable --now serial-getty@ttyS0.service already ran in the servers
+# Serial console enabled via kernel args: grubby on Rocky, and /etc/default/grub + update-grub on Ubuntu
 virsh console srv1
 ```
 
@@ -94,3 +94,6 @@ virsh snapshot-revert srv1 fresh-install
 * Grew the ubuntu partition and deleted windows for the host laptop (from approximately 220GB to 930GB) using GParted (backups first, verify via md5, and rclone check)
 * `virsh` could not see the VM's until LIBVIRT_DEFAULT_URI=qemu:///system was set
 * Install choices: plain ext4 and LVM off for srv1, default Rocky LVM with XFS for srv2, kdump off to save ram, virtio NIC, and BIOS firmware so internal snapshots work
+* Mistake in naming hostname for Ubuntu server. Ubuntu server was name ubuntu-1 but Rocky server was name srv2. Fixed by re-setting the hostname for Ubuntu server to srv1 to keep consitency between servers and documentation.
+* srv2 booted 90s slower compared to srv1: serial-getty was enabled as ttyO (letter O) instead of tty0 (zero), so systemd waited for a device that does not exist. Found by using journalctl anc critical-chain; fixed by disabling the non-existent device.
+* Handed console setup for both servers to kernel args (console=ttyS0,115200)
