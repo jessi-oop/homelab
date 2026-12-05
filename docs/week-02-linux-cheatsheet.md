@@ -8,13 +8,13 @@
 |**>**| Replace the whole content of the file |
 |**>>**| Appends new content to the end of the file |
 |**2>**| Redirects standard error to a file |
-|**2>/dev/null**| Redirects errors to the black hole or the null folder which immediately discards everything written in it to reduce noise in the terminal when performing an action|
-|**2>&1**| Redirects standard output and error to the same file |
+|**2>/dev/null**| Redirects errors to the black hole or the null device which immediately discards everything written in it to reduce noise in the terminal when performing an action|
+|**2>&1**| Redirects standard output and error to the same file (e.g `cmd > file > 2>&1`|
 
 ## System navigation and supervision commands
 | Command | Description |
 | --- | --- |
-|**less**| Presents the contents of a file in an interactive viewer so you can read and interact with it more cleanly specially for bif text files|
+|**less**| Presents the contents of a file in an interactive viewer so you can read and interact with it more cleanly specially for big text files|
 |**man**| Opens the manual page for terminal commands |
 |**systemctl**| The command you use to interact with systemd|
 |**journalctl**| The tool or command to use when and for reading logs|
@@ -73,7 +73,7 @@
 ## Level 6
 * Goal: Password is inside a file somewhere in the server owned by user bandit7, group bandit6, and 33 bytes in size
 * Approach:
-    * Searched through files using -find / -user bandit7 -group bandit6 -size 33c 2>/dev/null. 2>/dev/null redirects all errors and  unnecesary noise in performing the search. 
+    * Searched through files using `find / -user bandit7 -group bandit6 -size 33c 2>/dev/null`. 2>/dev/null redirects all errors and  unnecessary noise in performing the search. 
 * Commands used:
     * ssh, ls, cat, find, grep
 * Flags used:
