@@ -75,6 +75,9 @@
 - **intern1 read-only access**  
   ![intern1 read-only access](../lab-screenshots/week-3/srv1-intern-write-denied.png)
 
+- **intern1 sudo access denied**  
+  ![intern1 sudo access denied](../lab-screenshots/week-3/srv1-intern1-sudo-permissions.png)
+
 ### Server 2 (Rocky)
 
 - **UID and GID for users**  
@@ -88,6 +91,9 @@
 
 - **dev1 file creation and umask**  
   ![dev1 file creation and umask](../lab-screenshots/week-3/srv2-dev1-create-umask.png)
+
+- **dev1 file permissions in the shared directory**  
+  ![dev1 file permissions in the shared directory](../lab-screenshots/week-3/srv2-dev1-file-create.png)
 
 - **dev1 sudo access denied**  
   ![dev1 sudo access denied](../lab-screenshots/week-3/srv2-dev1-sudo-permissions.png)
@@ -118,8 +124,9 @@ Key takeaway: setgid only controls a new file's **group**. Whether that group ca
 - With mode `3775` (`drwxrwsr-t`), only a file's owner (or root) can delete or rename it
 - `intern1` couldn't delete files either way, because "others" has no write permission on the directory
 - Current state: both servers are on `2775` (srv1 was tested with `3775`, then set back to `2775`)
-- Decision: stickybit was removed since ops1 cannot edit the file that dev1 made while it was enforced. Disabled to enforce proper project directory collaboration action and permissions
+- Decision: removed the sticky bit. With 3775, ops1 couldn't write to dev1's file even though file permissions allowed it. The cause is the kernel setting fs.protected_regular = 2, which blocks opening other users' files with O_CREAT (used by > and >>) inside group-writable sticky directories. It's a protection against file-spoofing attacks in shared dirs like /tmp. Since team members need to edit each other's files, 2775 + default ACL is the better fit for this folder.
 
+![Sticky bit test on Server 1](../lab-screenshots/week-3/stickybit-test.png)
 
 ## Other notes
 
