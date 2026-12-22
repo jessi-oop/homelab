@@ -9,14 +9,12 @@
 ## What I Configured
 
 - Changed the group of the `/srv/projects` folder to the `projects` group
-- Used `setgid` to configure group permissions with the id `2775` to control access to the shared directory and everey new content gets the projects group
-
-* Used `stickybit` to configure user permissions with the id `3775` to control user actions in the shared directory contents
-
-- Configured ACL for the `/srv/projects` folder so that every directory or file created inside it will inherit it's group write permissions
-- Add `dev1` and `ops1` into the `projects` group to give them access to the project folder
-- `intern1` was not added to the group and belongs to others to enforce read and execute permissions only
-- Add `ops1` to the sudo group to give sudo permissions
+- Set mode `2775` on `/srv/projects`: the leading `2` is `setgid`, so every new file and folder inside it gets the `projects` group
+- Tested the sticky bit with mode `3775` (the leading `3` = setgid + sticky), which stops users from deleting or renaming files they don't own (see [Sticky bit test](#sticky-bit-test))
+- Configured a default ACL on `/srv/projects` so that every file or folder created inside it inherits its group write permissions
+- Added `dev1` and `ops1` to the `projects` group to give them access to the project folder
+- `intern1` was not added to the group and falls under "others", which only has read and execute permissions
+- Added `ops1` to the admin group to give sudo permissions (`sudo` on Ubuntu, `wheel` on Rocky)
 
 ## Commands Used
 
@@ -44,11 +42,12 @@
 | `sudo groupadd projects`                          | Make the projects group                                                                             |
 | `sudo useradd -m -s /bin/bash dev1`               | Make the dev1 user (also used for ops1 and intern1)                                                 |
 | `sudo usermod -aG projects dev1`                  | Add the dev1 to the projects group (also used for ops1)                                             |
-| `sudo usermod -aG sudo ops1`                      | Add ops1 to the sudo group to give sudo permissions                                                 |
+| `sudo usermod -aG sudo ops1`                      | Add ops1 to the sudo group to give sudo permissions (srv1, Ubuntu)                                  |
+| `sudo usermod -aG wheel ops1`                     | Add ops1 to the wheel group to give sudo permissions (srv2, Rocky)                                  |
 | `sudo mkdir /srv/projects`                        | Make the shared projects directory                                                                  |
 | `sudo chown root:projects /srv/projects`          | Change the group of the shared folder to projects                                                   |
-| `sudo chmod 2775 /srv/projects`                   | Enforce setgid to configure permissions for the shared directory                                    |
-| `sudo chmod 3775 /srv/projects`                   | Enforce stickybit to ensure that users can only delete an rename their own files and/or directories |
+| `sudo chmod 2775 /srv/projects`                   | Set setgid so new content inherits the `projects` group                                             |
+| `sudo chmod 3775 /srv/projects`                   | Set setgid + sticky bit so users can only delete and rename their own files and folders             |
 | `sudo setfacl -d -m g:projects:rwx /srv/projects` | Configure ACL for the projects directory                                                            |
 
 ## Lab Testing Results
@@ -102,11 +101,28 @@
 - **intern1 sudo access denied**  
   ![intern1 sudo access denied](../lab-screenshots/week-3/srv2-intern1-sudo-permissions.png)
 
+## Ubuntu vs Rocky differences
+
+|                                 | srv1 (Ubuntu)                                    | srv2 (Rocky)                                                      |
+| ------------------------------- | ------------------------------------------------ | ----------------------------------------------------------------- |
+| Admin group for sudo            | `sudo` (GID 27)                                  | `wheel` (GID 10)                                                  |
+| Default `umask` for these users | `0002`                                           | `0022`                                                            |
+| New file without the ACL        | `-rw-rw-r--` (group can already write)           | `-rw-r--r--` (group can't write)                                  |
+| Why the default ACL matters     | A backup: the umask already allows group write   | Required: it's what gives the team group write on new files       |
+
+Key takeaway: setgid only controls a new file's **group**. Whether that group can **write** depends on the umask, and on Rocky the default ACL is what makes the shared folder actually work for the team.
+
+## Sticky bit test
+
+- With mode `2775` (no sticky bit), `ops1` could delete `dev1`'s files, because anyone with write access to a directory can remove entries in it
+- With mode `3775` (`drwxrwsr-t`), only a file's owner (or root) can delete or rename it
+- `intern1` couldn't delete files either way, because "others" has no write permission on the directory
+- Current state: both servers are on `2775` (srv1 was tested with `3775`, then set back to `2775`)
+- Decision: <!-- TODO: keep or remove the sticky bit, and why -->
+
 ## Other notes
 
 - `/etc/passwd` contains the user list of the system
 - `/etc/group` contains the group list of the system
-
-* `/etc/shadow` contains hashed passwords that are only readable by root
-
-- `stickybit` config that prevents user to modify files, directories and other things that are not theirs
+- `/etc/shadow` contains hashed passwords that are only readable by root
+- The sticky bit on a directory prevents users from deleting or renaming files they don't own (it doesn't stop them from editing those files; file permissions control that)

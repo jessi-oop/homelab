@@ -9,7 +9,7 @@
 |**>>**| Appends new content to the end of the file |
 |**2>**| Redirects standard error to a file |
 |**2>/dev/null**| Redirects errors to the black hole or the null device which immediately discards everything written in it to reduce noise in the terminal when performing an action|
-|**2>&1**| Redirects standard output and error to the same file (e.g `cmd > file > 2>&1`|
+|**2>&1**| Redirects standard output and error to the same file (e.g. `cmd > file 2>&1`) |
 
 ## System navigation and supervision commands
 | Command | Description |
