@@ -118,7 +118,8 @@ Key takeaway: setgid only controls a new file's **group**. Whether that group ca
 - With mode `3775` (`drwxrwsr-t`), only a file's owner (or root) can delete or rename it
 - `intern1` couldn't delete files either way, because "others" has no write permission on the directory
 - Current state: both servers are on `2775` (srv1 was tested with `3775`, then set back to `2775`)
-- Decision: <!-- TODO: keep or remove the sticky bit, and why -->
+- Decision: stickybit was removed since ops1 cannot edit the file that dev1 made while it was enforced. Disabled to enforce proper project directory collaboration action and permissions
+
 
 ## Other notes
 
